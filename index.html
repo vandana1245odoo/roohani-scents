@@ -64,6 +64,7 @@ nav a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--gold)}
 .lineup{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(4px,1.4vw,18px);align-items:start;padding-bottom:18px;border-bottom:1px solid var(--line)}
 .lineup button{background:none;border:0;padding:0;transition:transform .35s ease}
 .lineup button:hover{transform:translateY(-6px)}
+@media(min-width:641px){.lineup .nm{display:none}}
 .lineup .nm{display:block;margin-top:14px;font-family:var(--display);font-size:clamp(.66rem,1.9vw,1.05rem);line-height:1.25;text-align:center;color:var(--ink);text-wrap:balance;letter-spacing:.02em}
 .lineup svg{width:100%;height:auto;display:block;filter:drop-shadow(0 14px 14px rgba(20,16,8,.22))}
 @media(min-width:900px){.hero .wrap{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);align-items:center}}
@@ -105,7 +106,7 @@ nav a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--gold)}
 .chars span{color:var(--muted);font-size:.93rem}
 @media(max-width:520px){.chars div{grid-template-columns:minmax(0,1fr);gap:2px}}
 .cinfo{display:grid;gap:0;margin-top:26px}
-.crow{display:grid;grid-template-columns:7.5rem minmax(0,1fr) auto;gap:12px;align-items:center;padding:16px 0;border-top:1px solid var(--line)}
+.crow{display:grid;grid-template-columns:10rem minmax(0,1fr) auto;gap:12px;align-items:center;padding:16px 0;border-top:1px solid var(--line)}
 .crow:last-child{border-bottom:1px solid var(--line)}
 .crow .k{font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
 .crow .v{overflow-wrap:anywhere;font-size:1.02rem}
@@ -353,9 +354,8 @@ form .err{color:#B3261E;font-size:.82rem;min-height:1em}
 /* ---- Edit these details. They appear on the Contact page and in order messages. ---- */
 const STORE = {
   instagram: "roohaniscents",              // without @
-  phone: "+91 78019 24113",                // shown on the Contact page
-  waDisplay: "+91 98985 29488",            // WhatsApp number shown on the Contact page
-  whatsapp: "919898529488",                // orders go here: country code + number, digits only
+  phone: "+91 78019 24113",                // shown on the Contact page and used for WhatsApp orders
+  whatsapp: "917801924113",                // orders go here: country code + number, digits only
   email: "roohaniscents.official@gmail.com",
   location: "Gujarat, India"
 };
@@ -426,9 +426,17 @@ function artSVG(kind, u){
   return g[kind];
 }
 function bottle(p, opts={}){
-  const u = ++uid, small = opts.small;
+  const u = ++uid, small = opts.small, big = opts.big;
   const photo = p.photo ? `<image href="${p.photo}" x="46" y="108" width="108" height="144" preserveAspectRatio="xMidYMid slice" clip-path="url(#lc${u})"/>` : "";
-  const labelText = small ? "" : `
+  const bigText = `
+    <rect x="50" y="150" width="100" height="36" rx="3" fill="#F4EFE6" opacity=".88"/>
+    <g fill="#141414" text-anchor="middle" font-family="Marcellus,serif">
+      <text x="100" y="138" font-size="21" letter-spacing="-1.5">RS</text>
+      <text x="100" y="164" font-size="13.5" letter-spacing=".3">${p.lines[0]}</text>
+      <text x="100" y="180" font-size="13.5" letter-spacing=".3">${p.lines[1]}</text>
+    </g>`;
+  const labelText = small ? "" : big ? bigText : `
+    <rect x="50" y="175" width="100" height="34" rx="3" fill="#F4EFE6" opacity=".85"/>
     <g fill="#141414" text-anchor="middle" font-family="Marcellus,serif">
       <text x="100" y="142" font-size="23" letter-spacing="-1.5">RS</text>
       <text x="100" y="153" font-size="5.6" letter-spacing="1.6" font-family="Jost,sans-serif">ROOHANI SCENTS</text>
@@ -437,7 +445,7 @@ function bottle(p, opts={}){
       <text x="100" y="233" font-size="5.2" letter-spacing="1" font-family="Jost,sans-serif">EAU DE PARFUM</text>
       <text x="100" y="241" font-size="5.2" letter-spacing="1" font-family="Jost,sans-serif">50 ML</text>
     </g>`;
-  return `<svg viewBox="0 0 200 290" role="img" aria-label="${p.name} bottle" xmlns="http://www.w3.org/2000/svg">
+  return `<svg viewBox="${big ? '24 0 152 290' : '0 0 200 290'}" role="img" aria-label="${p.name} bottle" xmlns="http://www.w3.org/2000/svg">
     <defs>
       <linearGradient id="gl${u}" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset=".18" stop-color="#e9e5dc" stop-opacity=".45"/><stop offset=".85" stop-color="#cfc9bd" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity=".7"/></linearGradient>
       <linearGradient id="cp${u}" x1="0" x2="1"><stop offset="0" stop-color="#2b2b2b"/><stop offset=".25" stop-color="#0c0c0c"/><stop offset="1" stop-color="#1b1b1b"/></linearGradient>
@@ -448,7 +456,7 @@ function bottle(p, opts={}){
     <rect x="28" y="78" width="144" height="206" rx="24" fill="url(#gl${u})" stroke="#9c968a" stroke-opacity=".55" stroke-width="1.5"/>
     <rect x="36" y="86" width="128" height="190" rx="18" fill="none" stroke="#fff" stroke-opacity=".5"/>
     <rect x="46" y="108" width="108" height="144" rx="6" fill="#F4EFE6"/>
-    ${photo || `<g clip-path="url(#lc${u})">${artSVG(p.art,u)}</g>`}
+    ${photo || `<g clip-path="url(#lc${u})">${big && p.art==="chess" ? `<g transform="translate(0 10)">${artSVG(p.art,u)}</g>` : artSVG(p.art,u)}</g>`}
     ${photo ? "" : labelText}
     <rect x="34" y="84" width="10" height="190" rx="5" fill="#fff" opacity=".35"/>
   </svg>`;
@@ -483,7 +491,7 @@ function route(){
 addEventListener("hashchange", route);
 
 /* ---- static sections ---- */
-$("#lineup").innerHTML = PRODUCTS.map(p => `<button type="button" data-open="${p.id}" aria-label="Open ${p.name}">${bottle(p,{small:true})}<span class="nm">${p.name}</span></button>`).join("");
+$("#lineup").innerHTML = PRODUCTS.map(p => `<button type="button" data-open="${p.id}" aria-label="Open ${p.name}">${bottle(p,{big:true})}<span class="nm">${p.name}</span></button>`).join("");
 $("#moods").innerHTML = PRODUCTS.map(p => `<div><b>${p.name}</b><span>${p.tags.replaceAll(" · ", ", ")}. ${p.short}</span></div>`).join("");
 $("#aboutList").innerHTML = PRODUCTS.map(p => `<div><b>${p.name}</b><span>${p.short}</span></div>`).join("");
 $("#grid").innerHTML = PRODUCTS.map(p => `
@@ -503,8 +511,7 @@ const igUrl = "https://instagram.com/" + STORE.instagram;
 const waBase = "https://wa.me/" + STORE.whatsapp;
 const rows = [
   ["Instagram", "@"+STORE.instagram, "@"+STORE.instagram, igUrl],
-  ["Phone", STORE.phone, STORE.phone, ""],
-  ["WhatsApp", STORE.waDisplay, STORE.waDisplay, waBase],
+  ["Phone / WhatsApp", STORE.phone, STORE.phone, waBase],
   ["Email", STORE.email, STORE.email, ""],
   ["Based in", STORE.location, "", ""]
 ];
