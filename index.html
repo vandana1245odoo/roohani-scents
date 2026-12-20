@@ -1,0 +1,638 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Roohani Scents</title>
+<meta name="description" content="Online store for Roohani Scents, a small perfume label with five eau de parfums: Silent Obsession, Hidden Chapter, Main Character, Cloud Theory and Divine Touch. Visitors open a perfume, choose an 8 ml tester or a 50 ml bottle, set the quantity, add to a cart and enter a delivery address. Pages for home, shop, about and contact. Black, ivory and gold, like a perfume boutique.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&family=Marcellus&display=swap">
+<style>
+/* Layout: boutique shopfront. Marble-light ground, black caps, gold used only for fine rules and small marks. */
+:root{
+  --bg:#F1EFEC; --surface:#FAF9F7; --ink:#15130F; --muted:#68635B; --gold:#9A7430; --line:#D8D3CA; --ink-fg:#F1EFEC; --shadow:0 18px 40px -22px rgba(20,16,8,.35);
+  color-scheme:light; --display:"Marcellus","Times New Roman",serif; --body:"Jost","Helvetica Neue",Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0F0E0C; --surface:#181613; --ink:#F2EEE6; --muted:#A59F94; --gold:#C9A45C; --line:#2D2A24; --ink-fg:#0F0E0C; --shadow:0 18px 40px -22px rgba(0,0,0,.8); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0F0E0C; --surface:#181613; --ink:#F2EEE6; --muted:#A59F94; --gold:#C9A45C; --line:#2D2A24; --ink-fg:#0F0E0C; --shadow:0 18px 40px -22px rgba(0,0,0,.8); color-scheme:dark}
+
+*{box-sizing:border-box}
+body{margin:0}
+[hidden]{display:none!important}
+img{max-width:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6;font-weight:400;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--bg)}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.12;margin:0;text-wrap:balance;letter-spacing:.01em}
+p{margin:0}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.eyebrow{font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:500}
+
+/* header */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:18px;min-height:64px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
+.brand .mark{font-family:var(--display);font-size:1.5rem;letter-spacing:-.04em;border:1px solid var(--ink);padding:0 7px;line-height:1.35}
+.brand .word{font-size:.72rem;letter-spacing:.26em;text-transform:uppercase;font-weight:500}
+nav{display:flex;gap:4px}
+nav a{padding:8px 12px;text-decoration:none;font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid transparent}
+nav a:hover{color:var(--ink)}
+nav a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--gold)}
+.cartbtn{display:flex;align-items:center;gap:8px;border:1px solid var(--ink);background:transparent;padding:8px 14px;font-size:.85rem;letter-spacing:.12em;text-transform:uppercase}
+.cartbtn:hover{background:var(--ink);color:var(--ink-fg)}
+.cartbtn .n{background:var(--ink);color:var(--ink-fg);min-width:20px;height:20px;border-radius:10px;display:inline-grid;place-items:center;font-size:.72rem;letter-spacing:0;padding:0 5px}
+.cartbtn:hover .n{background:var(--ink-fg);color:var(--ink)}
+@media(max-width:640px){.top .wrap{gap:6px 10px;padding-block:8px}nav{order:3;width:100%;justify-content:space-between}nav a{padding:6px 4px;font-size:.78rem;letter-spacing:.1em}.brand .word{display:none}}
+
+/* views */
+.view{display:none}.view.on{display:block}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--ink);color:var(--ink-fg);border:1px solid var(--ink);padding:13px 26px;font-size:.84rem;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;font-weight:500}
+.btn:hover{background:transparent;color:var(--ink)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--ink-fg)}
+.btn[disabled]{opacity:.45;pointer-events:none}
+
+/* hero */
+.hero{padding-block:clamp(36px,7vw,84px) clamp(28px,5vw,56px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(28px,5vw,56px)}
+.hero h1{font-size:clamp(2.5rem,7.4vw,5.4rem);margin:14px 0 18px}
+.hero p.lead{max-width:46ch;color:var(--muted);font-size:1.08rem}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.lineup{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(4px,1.4vw,18px);align-items:end;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.lineup button{background:none;border:0;padding:0;transition:transform .35s ease}
+.lineup button:nth-child(odd){transform:translateY(14px)}
+.lineup button:hover{transform:translateY(-6px)}
+.lineup svg{width:100%;height:auto;display:block;filter:drop-shadow(0 14px 14px rgba(20,16,8,.22))}
+@media(min-width:900px){.hero .wrap{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);align-items:center}}
+
+/* price strip */
+.prices{border-block:1px solid var(--line);margin-top:24px}
+.prices .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0}
+.prices div.p{padding:22px 0;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.prices .amt{font-family:var(--display);font-size:2rem}
+.prices .what{color:var(--muted);font-size:.92rem}
+@media(min-width:700px){.prices div.p+div.p{border-left:1px solid var(--line);padding-left:32px}}
+
+/* shop */
+.sec{padding-block:clamp(40px,6vw,76px)}
+.sec h2{font-size:clamp(1.9rem,4.4vw,3rem);margin-top:10px}
+.sec .intro{color:var(--muted);max-width:56ch;margin-top:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:22px;margin-top:34px}
+.card{background:var(--surface);border:1px solid var(--line);display:flex;flex-direction:column;text-align:left;padding:0;min-width:0;transition:box-shadow .3s,transform .3s}
+.card:hover{box-shadow:var(--shadow);transform:translateY(-3px)}
+.card .pic{display:block;padding:26px 30px 8px;background:linear-gradient(180deg,color-mix(in srgb,var(--bg) 70%,var(--surface)),var(--surface))}
+.card .pic svg{width:100%;max-width:190px;height:auto;display:block;margin:0 auto;filter:drop-shadow(0 12px 12px rgba(20,16,8,.2))}
+.card .info{padding:16px 20px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{font-size:1.45rem}
+.tags{font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.card .blurb{color:var(--muted);font-size:.93rem}
+.card .row{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:12px;gap:10px}
+.card .from{font-size:.9rem;color:var(--muted)}
+.card .from b{color:var(--ink);font-weight:500;font-size:1.05rem}
+.card .go{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;border-bottom:1px solid var(--gold);padding-bottom:2px}
+
+/* about, contact */
+.two{display:grid;gap:clamp(24px,5vw,64px);grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.prose p{color:var(--muted);margin-top:16px;max-width:58ch}
+.chars{display:grid;gap:0;margin-top:8px}
+.chars div{display:grid;grid-template-columns:minmax(0,10.5rem) minmax(0,1fr);gap:16px;padding:14px 0;border-top:1px solid var(--line)}
+.chars div:last-child{border-bottom:1px solid var(--line)}
+.chars b{font-family:var(--display);font-weight:400;font-size:1.1rem}
+.chars span{color:var(--muted);font-size:.93rem}
+@media(max-width:520px){.chars div{grid-template-columns:minmax(0,1fr);gap:2px}}
+.cinfo{display:grid;gap:0;margin-top:26px}
+.crow{display:grid;grid-template-columns:7.5rem minmax(0,1fr) auto;gap:12px;align-items:center;padding:16px 0;border-top:1px solid var(--line)}
+.crow:last-child{border-bottom:1px solid var(--line)}
+.crow .k{font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.crow .v{overflow-wrap:anywhere;font-size:1.02rem}
+.mini{background:none;border:1px solid var(--line);padding:6px 12px;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.mini:hover{border-color:var(--ink);color:var(--ink)}
+@media(max-width:520px){.crow{grid-template-columns:minmax(0,1fr) auto}.crow .k{grid-column:1/-1}}
+.note{margin-top:22px;font-size:.88rem;color:var(--muted)}
+
+footer{border-top:1px solid var(--line);padding-block:30px calc(30px + env(safe-area-inset-bottom,0px));color:var(--muted);font-size:.86rem}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* overlays */
+.scrim{position:fixed;inset:0;z-index:80;background:rgba(10,8,4,.55);display:flex;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.sheet{background:var(--surface);border:1px solid var(--line);width:min(900px,100%);max-height:100%;overflow:auto;position:relative;box-shadow:var(--shadow)}
+.x{position:absolute;top:10px;right:10px;width:40px;height:40px;background:none;border:1px solid var(--line);font-size:1.3rem;line-height:1;z-index:2;color:var(--ink)}
+.x:hover{border-color:var(--ink)}
+.pd{display:grid;grid-template-columns:minmax(0,1fr)}
+@media(min-width:760px){.pd{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}}
+.pd .art{background:linear-gradient(180deg,color-mix(in srgb,var(--bg) 70%,var(--surface)),var(--surface));display:grid;place-items:center;padding:36px 28px}
+.pd .art svg{width:100%;max-width:230px;height:auto;filter:drop-shadow(0 18px 16px rgba(20,16,8,.25))}
+.pd .body{padding:34px clamp(20px,4vw,40px) 34px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.pd h2{font-size:clamp(1.8rem,4vw,2.5rem)}
+.pd .desc{color:var(--muted)}
+.fieldlabel{font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.sizes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sizes input{position:absolute;opacity:0;pointer-events:none}
+.sizes label{border:1px solid var(--line);padding:12px 14px;cursor:pointer;display:flex;flex-direction:column;gap:2px;background:var(--bg)}
+.sizes label b{font-weight:500}
+.sizes label span{color:var(--muted);font-size:.88rem}
+.sizes input:checked+label{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.sizes input:focus-visible+label{outline:2px solid var(--gold);outline-offset:3px}
+.buyrow{display:flex;gap:12px;flex-wrap:wrap;align-items:stretch;margin-top:4px}
+.qty{display:inline-flex;border:1px solid var(--ink);align-items:stretch}
+.qty button{width:44px;background:none;border:0;font-size:1.3rem;line-height:1;color:var(--ink)}
+.qty button:hover{background:var(--ink);color:var(--ink-fg)}
+.qty output{min-width:42px;display:grid;place-items:center;font-variant-numeric:tabular-nums;font-weight:500}
+.buyrow .btn{flex:1;min-width:190px}
+.drawerwrap{position:fixed;inset:0;z-index:90;background:rgba(10,8,4,.55);display:flex;justify-content:flex-end}
+.drawer{background:var(--surface);width:min(440px,100%);height:100%;display:flex;flex-direction:column;border-left:1px solid var(--line);padding-top:env(safe-area-inset-top,0px);padding-right:env(safe-area-inset-right,0px)}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid var(--line)}
+.dh h2{font-size:1.5rem}
+.dh .x{position:static}
+.pane{display:flex;flex-direction:column;flex:1;min-height:0}
+.pane[hidden]{display:none}
+.dbody{flex:1;overflow:auto;padding:6px 20px}
+.dfoot{border-top:1px solid var(--line);padding:16px 20px calc(18px + env(safe-area-inset-bottom,0px));display:grid;gap:12px}
+.tot{display:flex;justify-content:space-between;align-items:baseline}
+.tot b{font-family:var(--display);font-weight:400;font-size:1.6rem}
+.item{display:grid;grid-template-columns:54px minmax(0,1fr);gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+.item svg{width:54px;height:auto}
+.item h4{margin:0;font-family:var(--display);font-weight:400;font-size:1.1rem}
+.item .sub{color:var(--muted);font-size:.86rem}
+.item .ctl{display:flex;align-items:center;justify-content:space-between;margin-top:8px;gap:10px}
+.item .qty button{width:34px}
+.item .qty output{min-width:34px}
+.item .line{font-variant-numeric:tabular-nums;font-weight:500}
+.rm{background:none;border:0;color:var(--muted);font-size:.78rem;text-decoration:underline;padding:4px 0}
+.empty{padding:50px 10px;text-align:center;color:var(--muted)}
+.empty .btn{margin-top:18px}
+form .f{display:grid;gap:6px;margin-top:14px}
+form label{font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+form input,form textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);padding:11px 12px;width:100%;min-width:0;border-radius:0}
+form input:focus,form textarea:focus{border-color:var(--ink);outline:none}
+form .two2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+form .err{color:#B3261E;font-size:.82rem;min-height:1em}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) form .err{color:#FF8A80}}
+:root[data-theme="dark"] form .err{color:#FF8A80}
+.ordertxt{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);padding:14px;font-size:.88rem;margin-top:14px;overflow-wrap:anywhere}
+.toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--ink-fg);padding:11px 20px;font-size:.88rem;z-index:120;max-width:calc(100% - 32px)}
+.notes{display:grid;gap:0;margin-top:2px}
+.nrow{display:grid;grid-template-columns:4.2rem minmax(0,1fr);gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:.93rem}
+.nrow:last-child{border-bottom:1px solid var(--line)}
+.nrow b{font-weight:500;color:var(--gold);font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;padding-top:3px}
+.acc{display:grid;gap:7px;margin-top:10px}
+.acc div{display:grid;grid-template-columns:5.4rem minmax(0,1fr);gap:10px;align-items:center;font-size:.88rem}
+.acc i{display:block;height:11px;border-radius:2px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#home" aria-label="Roohani Scents home"><span class="mark">RS</span><span class="word">Roohani Scents</span></a>
+    <nav aria-label="Main">
+      <a href="#home" data-nav="home">Home</a>
+      <a href="#shop" data-nav="shop">Shop</a>
+      <a href="#about" data-nav="about">About</a>
+      <a href="#contact" data-nav="contact">Contact</a>
+    </nav>
+    <button class="cartbtn" id="openCart" type="button" aria-label="Open cart">Cart <span class="n" id="cartN">0</span></button>
+  </div>
+</header>
+
+<main>
+<!-- HOME -->
+<section class="view" id="v-home">
+  <div class="hero"><div class="wrap">
+    <div>
+      <span class="eyebrow">Eau de parfum</span>
+      <h1>Five scents.<br>Five characters.</h1>
+      <p class="lead">Roohani Scents is a small perfume label. Try any of the five in an 8 ml tester, then keep your favourite in a 50 ml bottle.</p>
+      <div class="cta"><a class="btn" href="#shop">Shop the collection</a><a class="btn ghost" href="#about">Our story</a></div>
+    </div>
+    <div class="lineup" id="lineup" aria-label="The five perfumes"></div>
+  </div></div>
+  <div class="prices"><div class="wrap">
+    <div class="p"><span class="amt">₹49</span><span class="what">8 ml tester, any of the five</span></div>
+    <div class="p"><span class="amt">₹300</span><span class="what">50 ml eau de parfum, each scent</span></div>
+    <div class="p"><span class="what">Long lasting · Premium quality · Unisex appeal</span></div>
+  </div></div>
+  <div class="sec"><div class="wrap">
+    <span class="eyebrow">Find your character</span>
+    <h2>Pick by mood</h2>
+    <div class="chars" id="moods" style="margin-top:28px"></div>
+  </div></div>
+</section>
+
+<!-- SHOP -->
+<section class="view" id="v-shop">
+  <div class="sec"><div class="wrap">
+    <span class="eyebrow">The collection</span>
+    <h2>Five eau de parfums</h2>
+    <p class="intro">Tap a perfume to read about it, pick a size and set how many you want. Testers are ₹49 and 50 ml bottles are ₹300.</p>
+    <div class="grid" id="grid"></div>
+  </div></div>
+</section>
+
+<!-- ABOUT -->
+<section class="view" id="v-about">
+  <div class="sec"><div class="wrap two">
+    <div class="prose">
+      <span class="eyebrow">About us</span>
+      <h2>Scent with a soul</h2>
+      <p>Roohani comes from <i>rooh</i>, the soul. Every Roohani Scents perfume is named for a feeling or a character, so you can choose the way you want to be remembered instead of choosing from a list of notes.</p>
+      <p>We started with five eau de parfums. Each one comes as an 8 ml tester so you can wear it for a few days before you commit, and as a 50 ml bottle once you have found yours.</p>
+      <p>This shop is run directly by the maker. Orders are confirmed with you personally before they ship.</p>
+    </div>
+    <div>
+      <span class="eyebrow">The five</span>
+      <div class="chars" id="aboutList" style="margin-top:14px"></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- CONTACT -->
+<section class="view" id="v-contact">
+  <div class="sec"><div class="wrap two">
+    <div>
+      <span class="eyebrow">Contact us</span>
+      <h2>Talk to us</h2>
+      <p class="intro">Questions about a scent, a bulk order or delivery? Message us and we will reply as soon as we can.</p>
+      <div class="cinfo" id="cinfo"></div>
+      <p class="note">Orders are confirmed on WhatsApp. Delivery charges and payment details are shared when we confirm.</p>
+    </div>
+    <div>
+      <span class="eyebrow">Send a message</span>
+      <form id="msgForm" novalidate style="margin-top:6px">
+        <div class="f"><label for="m-name">Your name</label><input id="m-name" autocomplete="name"></div>
+        <div class="f"><label for="m-text">Message</label><textarea id="m-text" rows="5"></textarea></div>
+        <div style="margin-top:18px"><a class="btn" id="m-send" href="#contact" target="_blank" rel="noopener">Send on WhatsApp</a></div>
+      </form>
+    </div>
+  </div></div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>© Roohani Scents</span><span>Eau de parfum · 8 ml tester · 50 ml bottle</span></div></footer>
+
+<!-- product modal -->
+<div class="scrim" id="pm" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="pm-title">
+    <button class="x" type="button" id="pmClose" aria-label="Close">×</button>
+    <div class="pd">
+      <div class="art" id="pm-art"></div>
+      <div class="body">
+        <span class="tags" id="pm-tags"></span>
+        <h2 id="pm-title"></h2>
+        <p class="desc" id="pm-desc"></p>
+        <span class="fieldlabel">Fragrance notes</span>
+        <div id="pm-notes"></div>
+        <span class="fieldlabel">Size</span>
+        <div class="sizes" role="radiogroup" aria-label="Size" id="pm-sizes"></div>
+        <span class="fieldlabel">Quantity</span>
+        <div class="buyrow">
+          <div class="qty"><button type="button" id="pm-minus" aria-label="Decrease quantity">−</button><output id="pm-qty" aria-live="polite">1</output><button type="button" id="pm-plus" aria-label="Increase quantity">+</button></div>
+          <button class="btn" type="button" id="pm-add"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- cart drawer -->
+<div class="drawerwrap" id="dw" hidden>
+  <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="dw-title">
+    <div class="dh"><h2 id="dw-title">Your cart</h2><button class="x" type="button" id="dwClose" aria-label="Close cart">×</button></div>
+
+    <div class="pane" id="pane-cart">
+      <div class="dbody" id="cartList"></div>
+      <div class="dfoot" id="cartFoot">
+        <div class="tot"><span>Subtotal</span><b id="subtotal">₹0</b></div>
+        <span class="fieldlabel" style="text-transform:none;letter-spacing:.02em">Delivery charges are confirmed with your order.</span>
+        <button class="btn" type="button" id="toCheckout">Checkout</button>
+      </div>
+    </div>
+
+    <div class="pane" id="pane-form" hidden>
+      <form id="coForm" novalidate style="display:flex;flex-direction:column;flex:1;min-height:0">
+        <div class="dbody">
+          <div class="f"><label for="c-name">Full name</label><input id="c-name" autocomplete="name"><span class="err" data-for="c-name"></span></div>
+          <div class="f"><label for="c-phone">Phone number</label><input id="c-phone" inputmode="tel" autocomplete="tel" placeholder="10-digit mobile"><span class="err" data-for="c-phone"></span></div>
+          <div class="f"><label for="c-addr">Delivery address</label><textarea id="c-addr" rows="3" autocomplete="street-address" placeholder="House no., street, area, landmark"></textarea><span class="err" data-for="c-addr"></span></div>
+          <div class="two2">
+            <div class="f"><label for="c-city">City</label><input id="c-city" autocomplete="address-level2"><span class="err" data-for="c-city"></span></div>
+            <div class="f"><label for="c-pin">PIN code</label><input id="c-pin" inputmode="numeric" maxlength="6" autocomplete="postal-code"><span class="err" data-for="c-pin"></span></div>
+          </div>
+          <div class="f"><label for="c-note">Note (optional)</label><input id="c-note" placeholder="Gift, delivery time, anything else"></div>
+        </div>
+        <div class="dfoot">
+          <div class="tot"><span>Subtotal</span><b id="subtotal2">₹0</b></div>
+          <button class="btn" type="submit">Review order</button>
+          <button class="btn ghost" type="button" id="backCart">Back to cart</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="pane" id="pane-done" hidden>
+      <div class="dbody">
+        <h3 style="font-size:1.4rem;margin-top:14px">Almost done</h3>
+        <p style="color:var(--muted);margin-top:8px">Your order is not placed yet. Send it to us on WhatsApp and we will confirm the total, delivery and payment with you.</p>
+        <div class="ordertxt" id="orderTxt"></div>
+      </div>
+      <div class="dfoot">
+        <a class="btn" id="waSend" href="#" target="_blank" rel="noopener">Send order on WhatsApp</a>
+        <button class="btn ghost" type="button" id="copyOrder">Copy order text</button>
+        <button class="mini" type="button" id="newOrder">Start a new order</button>
+      </div>
+    </div>
+  </aside>
+</div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+/* ---- Edit these details. They appear on the Contact page and in order messages. ---- */
+const STORE = {
+  instagram: "roohaniscents",              // without @
+  phone: "+91 78019 24113",                // shown on the Contact page
+  waDisplay: "+91 98985 29488",            // WhatsApp number shown on the Contact page
+  whatsapp: "919898529488",                // orders go here: country code + number, digits only
+  email: "roohaniscents.official@gmail.com",
+  location: "Gujarat, India"
+};
+const SIZES = [
+  { id: "t8",  label: "8 ml tester",   sub: "Try it first", price: 49 },
+  { id: "b30", label: "50 ml bottle",  sub: "Eau de parfum", price: 300 }
+];
+/* Set photo to an image path or data URL to replace the drawn bottle, e.g. photo: "silent.jpg" */
+const PRODUCTS = [
+  { id:"silent", name:"Silent Obsession", lines:["SILENT","OBSESSION"], art:"smoke", tags:"Spicy · Woody · Vanilla",
+    short:"Spicy red ginger over warm woods and bourbon vanilla.",
+    desc:"Red ginger opens with a spicy, zesty kick. The heart turns to warm, smooth woods, and a rich, creamy bourbon vanilla finishes it. Dark, deep and made for the evening.",
+    notes:[["Top","Red ginger: spicy, zesty kick"],["Heart","Incandescent woody notes: warm, smooth depth"],["Base","Bourbon vanilla: sweet, rich, creamy finish"]], photo:"" },
+  { id:"hidden", name:"Hidden Chapter", lines:["HIDDEN","CHAPTER"], art:"silk", tags:"Fruity · Woody · Sweet",
+    short:"Pineapple and apple over vanilla, cedar and caramel.",
+    desc:"Pineapple, Granny Smith apple and mandarin open bright and juicy. Vanilla, cedarwood and oakmoss warm the heart, and caramel, dry woods, ambergris and musk leave a sweet, lasting trail.",
+    notes:[["Top","Pineapple, Granny Smith apple, mandarin"],["Heart","Vanilla, cedarwood, oakmoss"],["Base","Caramel, dry woods, ambergris, musk"]], photo:"" },
+  { id:"main", name:"Main Character", lines:["MAIN","CHARACTER"], art:"chess", tags:"Fruity · Floral · Amber",
+    short:"Berries and jasmine over amber, musk and woods.",
+    desc:"Strawberry, raspberry and blackcurrant lead with confidence. Jasmine and violet bloom in the heart, and amber, musk and woods give it a strong finish. Bold and made to be noticed.",
+    notes:[["Top","Red and dark berries: strawberry, raspberry, blackcurrant"],["Heart","Jasmine and violet"],["Base","Amber, musk and woods"]], photo:"" },
+  { id:"cloud", name:"Cloud Theory", lines:["CLOUD","THEORY"], art:"cloud", tags:"Aromatic · Fresh · Spiced",
+    short:"Cardamom and mint over lavender, chestnut and vanilla.",
+    desc:"Cardamom, pink pepper, violet leaf and mint open crisp and cool. Sage, lavender, melon and cinnamon fill the heart, then sugared chestnut, vanilla, musk and woods settle in softly.",
+    notes:[["Top","Cardamom, pink pepper, violet leaf, mint"],["Heart","Sage, lavender, melon, cinnamon"],["Base","Sugared chestnut accord, vanilla, musk, woods"]], photo:"" },
+  { id:"divine", name:"Divine Touch", lines:["DIVINE","TOUCH"], art:"gold", tags:"Marine · Citrus · Lavender",
+    short:"Sea water, citrus and lavender with a sweet tonka finish.",
+    desc:"Sea water and citrus meet lavender in an aromatic, marine blend. Mandarin orange, pear and bergamot keep it bright, and tonka bean adds a smooth, sweet finish.",
+    notes:[["Notes","Sea water, mandarin orange, lavender, pear, bergamot, tonka bean"]],
+    accords:[["Aromatic",100,"#3BAF8C"],["Citrus",87,"#F2C94C"],["Marine",74,"#1F5FBF"],["Lavender",63,"#9B59C4"],["Sweet",54,"#F2705A"]], photo:"" }
+];
+
+/* ---- helpers ---- */
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+const rs = n => "₹" + n.toLocaleString("en-IN");
+const byId = id => PRODUCTS.find(p => p.id === id);
+const sizeById = id => SIZES.find(s => s.id === id);
+let uid = 0;
+
+/* bottle drawing */
+function artSVG(kind, u){
+  const g = {
+    smoke: `<path d="M46 150C70 158 78 182 60 204C46 222 80 240 118 252L46 252Z" fill="#141414" opacity=".92"/>
+            <path d="M46 130C62 142 66 160 54 176C80 170 96 190 82 214C100 206 116 220 106 240" fill="none" stroke="#2a2a2a" stroke-width="7" opacity=".35" stroke-linecap="round"/>
+            <path d="M154 214C140 224 142 238 154 246Z" fill="#3a3a3a" opacity=".5"/>`,
+    silk: `<defs><linearGradient id="sk${u}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5E0B18"/><stop offset=".6" stop-color="#A5222B"/><stop offset="1" stop-color="#7C1220"/></linearGradient></defs>
+           <path d="M46 150C62 150 80 164 84 188C90 214 122 228 154 214L154 252L46 252Z" fill="url(#sk${u})"/>
+           <path d="M46 168C66 172 78 192 88 208C102 230 130 236 154 228" fill="none" stroke="#C9A45C" stroke-width=".8"/>
+           <path d="M46 196C60 200 70 214 84 226" fill="none" stroke="#D8736B" stroke-width="3" opacity=".5"/>`,
+    chess: `<g>${[0,1,2].map(r=>[0,1,2,3,4].map(c=>`<rect x="${46+c*14+r*5}" y="${232+r*7}" width="14" height="7" fill="${(r+c)%2?'#f4f0e8':'#141414'}"/>`).join('')).join('')}</g>
+            <ellipse cx="72" cy="232" rx="13" ry="3.4" fill="#141414"/>
+            <path d="M62 232Q64 214 68 208L76 208Q80 214 82 232Z" fill="#141414"/>
+            <rect x="64" y="203" width="16" height="5" fill="#141414"/>
+            <path d="M66 203C64 196 66 192 72 192C78 192 80 196 78 203Z" fill="#141414"/>
+            <rect x="71" y="179" width="2.4" height="13" fill="#141414"/><rect x="67.5" y="183" width="9.6" height="2.4" fill="#141414"/>
+            <line x1="148" y1="112" x2="148" y2="140" stroke="#141414" stroke-width="1.2"/>`,
+    cloud: `<defs><radialGradient id="cl${u}" cx=".5" cy=".4" r=".7"><stop offset="0" stop-color="#E9EEF6"/><stop offset="1" stop-color="#8F9FBC"/></radialGradient></defs>
+            <g fill="url(#cl${u})"><circle cx="148" cy="204" r="16"/><circle cx="126" cy="216" r="22"/><circle cx="102" cy="228" r="22"/><circle cx="78" cy="236" r="20"/><circle cx="56" cy="238" r="16"/><circle cx="146" cy="236" r="22"/><circle cx="118" cy="244" r="20"/><circle cx="92" cy="250" r="18"/><circle cx="60" cy="214" r="12"/></g>
+            <g fill="#6F7F9E" opacity=".4"><circle cx="110" cy="242" r="14"/><circle cx="140" cy="246" r="12"/></g>
+            <ellipse cx="100" cy="176" rx="34" ry="40" fill="none" stroke="#C9A45C" stroke-width=".7" opacity=".7"/>`,
+    gold: `<defs><linearGradient id="gd${u}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F0D58A"/><stop offset=".5" stop-color="#C08A2C"/><stop offset="1" stop-color="#F6E4AE"/></linearGradient></defs>
+           <path d="M46 130C74 138 66 166 92 176C120 186 112 206 134 214C146 218 154 214 154 214L154 252L46 252Z" fill="url(#gd${u})" opacity=".92"/>
+           <path d="M154 126C130 140 150 162 124 176C100 190 120 214 154 210Z" fill="url(#gd${u})" opacity=".75"/>
+           <path d="M60 200C80 196 96 214 120 224" fill="none" stroke="#fff6dc" stroke-width="1.4" opacity=".6"/>
+           <path d="M100 150l1.8 5.2 5.2 1.8-5.2 1.8-1.8 5.2-1.8-5.2-5.2-1.8 5.2-1.8z" fill="#B8862B" transform="translate(0 0)"/>`
+  };
+  return g[kind];
+}
+function bottle(p, opts={}){
+  const u = ++uid, small = opts.small;
+  const photo = p.photo ? `<image href="${p.photo}" x="46" y="108" width="108" height="144" preserveAspectRatio="xMidYMid slice" clip-path="url(#lc${u})"/>` : "";
+  const labelText = small ? "" : `
+    <g fill="#141414" text-anchor="middle" font-family="Marcellus,serif">
+      <text x="100" y="142" font-size="23" letter-spacing="-1.5">RS</text>
+      <text x="100" y="153" font-size="5.6" letter-spacing="1.6" font-family="Jost,sans-serif">ROOHANI SCENTS</text>
+      <text x="100" y="186" font-size="11.5" letter-spacing=".6">${p.lines[0]}</text>
+      <text x="100" y="199" font-size="11.5" letter-spacing=".6">${p.lines[1]}</text>
+      <text x="100" y="233" font-size="5.2" letter-spacing="1" font-family="Jost,sans-serif">EAU DE PARFUM</text>
+      <text x="100" y="241" font-size="5.2" letter-spacing="1" font-family="Jost,sans-serif">50 ML</text>
+    </g>`;
+  return `<svg viewBox="0 0 200 290" role="img" aria-label="${p.name} bottle" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="gl${u}" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset=".18" stop-color="#e9e5dc" stop-opacity=".45"/><stop offset=".85" stop-color="#cfc9bd" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity=".7"/></linearGradient>
+      <linearGradient id="cp${u}" x1="0" x2="1"><stop offset="0" stop-color="#2b2b2b"/><stop offset=".25" stop-color="#0c0c0c"/><stop offset="1" stop-color="#1b1b1b"/></linearGradient>
+      <clipPath id="lc${u}"><rect x="46" y="108" width="108" height="144" rx="6"/></clipPath>
+    </defs>
+    <rect x="64" y="6" width="72" height="64" rx="4" fill="url(#cp${u})"/>
+    <rect x="86" y="68" width="28" height="14" fill="#cfc9bd" opacity=".7"/>
+    <rect x="28" y="78" width="144" height="206" rx="24" fill="url(#gl${u})" stroke="#9c968a" stroke-opacity=".55" stroke-width="1.5"/>
+    <rect x="36" y="86" width="128" height="190" rx="18" fill="none" stroke="#fff" stroke-opacity=".5"/>
+    <rect x="46" y="108" width="108" height="144" rx="6" fill="#F4EFE6"/>
+    ${photo || `<g clip-path="url(#lc${u})">${artSVG(p.art,u)}</g>`}
+    ${photo ? "" : labelText}
+    <rect x="34" y="84" width="10" height="190" rx="5" fill="#fff" opacity=".35"/>
+  </svg>`;
+}
+
+/* ---- cart state ---- */
+let cart = [];
+try { cart = JSON.parse(localStorage.getItem("rs-cart") || "[]").filter(i => byId(i.id) && sizeById(i.size) && i.qty > 0); } catch(e){ cart = []; }
+const save = () => { try { localStorage.setItem("rs-cart", JSON.stringify(cart)); } catch(e){} };
+const count = () => cart.reduce((a,i)=>a+i.qty,0);
+const total = () => cart.reduce((a,i)=>a+i.qty*sizeById(i.size).price,0);
+function addToCart(id,size,qty){
+  const ex = cart.find(i=>i.id===id && i.size===size);
+  if(ex) ex.qty = Math.min(50, ex.qty+qty); else cart.push({id,size,qty});
+  save(); renderCart();
+}
+function toast(msg){
+  const t = $("#toast"); t.textContent = msg; t.hidden = false;
+  clearTimeout(toast.h); toast.h = setTimeout(()=>{t.hidden = true}, 2200);
+}
+
+/* ---- views ---- */
+const VIEWS = ["home","shop","about","contact"];
+function route(){
+  const h = (location.hash || "#home").slice(1);
+  const v = VIEWS.includes(h) ? h : "home";
+  $$(".view").forEach(el => el.classList.toggle("on", el.id === "v-"+v));
+  $$("nav a").forEach(a => a.toggleAttribute("aria-current", a.dataset.nav === v));
+  $$("nav a").forEach(a => { if(a.dataset.nav===v) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
+  window.scrollTo(0,0);
+}
+addEventListener("hashchange", route);
+
+/* ---- static sections ---- */
+$("#lineup").innerHTML = PRODUCTS.map(p => `<button type="button" data-open="${p.id}" aria-label="Open ${p.name}">${bottle(p,{small:true})}</button>`).join("");
+$("#moods").innerHTML = PRODUCTS.map(p => `<div><b>${p.name}</b><span>${p.tags.replaceAll(" · ", ", ")}. ${p.short}</span></div>`).join("");
+$("#aboutList").innerHTML = PRODUCTS.map(p => `<div><b>${p.name}</b><span>${p.short}</span></div>`).join("");
+$("#grid").innerHTML = PRODUCTS.map(p => `
+  <button class="card" type="button" data-open="${p.id}">
+    <span class="pic">${bottle(p)}</span>
+    <span class="info">
+      <span class="tags">${p.tags}</span>
+      <h3>${p.name}</h3>
+      <span class="blurb">${p.short}</span>
+      <span class="row"><span class="from">from <b>${rs(SIZES[0].price)}</b></span><span class="go">View</span></span>
+    </span>
+  </button>`).join("");
+document.addEventListener("click", e => { const b = e.target.closest("[data-open]"); if(b) openProduct(b.dataset.open); });
+
+/* contact */
+const igUrl = "https://instagram.com/" + STORE.instagram;
+const waBase = "https://wa.me/" + STORE.whatsapp;
+const rows = [
+  ["Instagram", "@"+STORE.instagram, "@"+STORE.instagram, igUrl],
+  ["Phone", STORE.phone, STORE.phone, ""],
+  ["WhatsApp", STORE.waDisplay, STORE.waDisplay, waBase],
+  ["Email", STORE.email, STORE.email, ""],
+  ["Based in", STORE.location, "", ""]
+];
+$("#cinfo").innerHTML = rows.map(([k,v,copy,link]) => `
+  <div class="crow"><span class="k">${k}</span><span class="v">${link ? `<a href="${link}" target="_blank" rel="noopener">${v}</a>` : v}</span>${copy ? `<button class="mini" type="button" data-copy="${copy}">Copy</button>` : "<span></span>"}</div>`).join("");
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-copy]"); if(!b) return;
+  copyText(b.dataset.copy, "Copied");
+});
+function copyText(text, msg){
+  const fallback = () => { const ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select(); try{ document.execCommand("copy"); toast(msg);}catch(e){ toast("Select and copy the text"); } ta.remove(); };
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(()=>toast(msg), fallback); } else fallback();
+}
+function updateMsgLink(){
+  const n = $("#m-name").value.trim(), m = $("#m-text").value.trim();
+  const text = `Hi Roohani Scents,${n ? " I'm "+n+"." : ""}\n${m}`;
+  $("#m-send").href = waBase + "?text=" + encodeURIComponent(text);
+}
+$("#msgForm").addEventListener("input", updateMsgLink);
+$("#msgForm").addEventListener("submit", e => e.preventDefault());
+updateMsgLink();
+
+/* ---- product modal ---- */
+let cur = null, curSize = SIZES[0].id, curQty = 1, lastFocus = null;
+function openProduct(id){
+  cur = byId(id); curSize = SIZES[0].id; curQty = 1; lastFocus = document.activeElement;
+  $("#pm-art").innerHTML = bottle(cur);
+  $("#pm-tags").textContent = cur.tags;
+  $("#pm-title").textContent = cur.name;
+  $("#pm-desc").textContent = cur.desc;
+  $("#pm-notes").innerHTML = `<div class="notes">${cur.notes.map(([k,v]) => `<div class="nrow"><b>${k}</b><span>${v}</span></div>`).join("")}</div>` +
+    (cur.accords ? `<div class="acc" aria-label="Main accords">${cur.accords.map(([k,w,c]) => `<div><span>${k}</span><i style="width:${w}%;background:${c}"></i></div>`).join("")}</div>` : "");
+  $("#pm-sizes").innerHTML = SIZES.map(s => `<input type="radio" name="size" id="sz-${s.id}" value="${s.id}" ${s.id===curSize?"checked":""}><label for="sz-${s.id}"><b>${s.label}</b><span>${rs(s.price)} · ${s.sub}</span></label>`).join("");
+  syncPM(); $("#pm").hidden = false; $("#pmClose").focus();
+}
+function syncPM(){
+  const price = sizeById(curSize).price;
+  $("#pm-qty").textContent = curQty;
+  $("#pm-add").textContent = `Add to cart · ${rs(price*curQty)}`;
+  $("#pm-minus").disabled = curQty <= 1;
+}
+$("#pm-sizes").addEventListener("change", e => { curSize = e.target.value; syncPM(); });
+$("#pm-minus").onclick = () => { if(curQty>1){ curQty--; syncPM(); } };
+$("#pm-plus").onclick = () => { if(curQty<20){ curQty++; syncPM(); } };
+$("#pm-add").onclick = () => {
+  addToCart(cur.id, curSize, curQty);
+  toast(`${curQty} × ${cur.name} (${sizeById(curSize).label}) added`);
+  closePM();
+};
+function closePM(){ $("#pm").hidden = true; if(lastFocus && lastFocus.focus) lastFocus.focus(); }
+$("#pmClose").onclick = closePM;
+$("#pm").addEventListener("click", e => { if(e.target.id==="pm") closePM(); });
+
+/* ---- cart drawer ---- */
+function showPane(name){ ["cart","form","done"].forEach(n => $("#pane-"+n).hidden = n!==name); $("#dw-title").textContent = name==="cart" ? "Your cart" : name==="form" ? "Delivery details" : "Your order"; }
+function openCart(){ lastFocus = document.activeElement; showPane("cart"); $("#dw").hidden = false; $("#dwClose").focus(); }
+function closeCart(){ $("#dw").hidden = true; if(lastFocus && lastFocus.focus) lastFocus.focus(); }
+$("#openCart").onclick = openCart;
+$("#dwClose").onclick = closeCart;
+$("#dw").addEventListener("click", e => { if(e.target.id==="dw") closeCart(); });
+function renderCart(){
+  $("#cartN").textContent = count();
+  const list = $("#cartList");
+  if(!cart.length){
+    list.innerHTML = `<div class="empty"><p>Your cart is empty.</p><button class="btn" type="button" id="goShop">Browse perfumes</button></div>`;
+    $("#cartFoot").hidden = true;
+  } else {
+    $("#cartFoot").hidden = false;
+    list.innerHTML = cart.map((i,ix) => { const p = byId(i.id), s = sizeById(i.size); return `
+      <div class="item">
+        <div>${bottle(p,{small:true})}</div>
+        <div>
+          <h4>${p.name}</h4>
+          <div class="sub">${s.label} · ${rs(s.price)} each</div>
+          <div class="ctl">
+            <div class="qty"><button type="button" data-q="-1" data-ix="${ix}" aria-label="Decrease ${p.name}">−</button><output>${i.qty}</output><button type="button" data-q="1" data-ix="${ix}" aria-label="Increase ${p.name}">+</button></div>
+            <span class="line">${rs(s.price*i.qty)}</span>
+          </div>
+          <button class="rm" type="button" data-rm="${ix}">Remove</button>
+        </div>
+      </div>`; }).join("");
+  }
+  $("#subtotal").textContent = rs(total()); $("#subtotal2").textContent = rs(total());
+}
+$("#cartList").addEventListener("click", e => {
+  const q = e.target.closest("[data-q]"), r = e.target.closest("[data-rm]");
+  if(q){ const it = cart[+q.dataset.ix]; it.qty += +q.dataset.q; if(it.qty<=0) cart.splice(+q.dataset.ix,1); if(it && it.qty>50) it.qty = 50; save(); renderCart(); }
+  if(r){ cart.splice(+r.dataset.rm,1); save(); renderCart(); }
+  if(e.target.id==="goShop"){ closeCart(); location.hash = "#shop"; }
+});
+$("#toCheckout").onclick = () => showPane("form");
+$("#backCart").onclick = () => showPane("cart");
+
+/* checkout */
+const rules = {
+  "c-name": v => v.trim().length >= 2 || "Enter your full name",
+  "c-phone": v => /^(\+?91)?[6-9]\d{9}$/.test(v.replace(/[\s-]/g,"")) || "Enter a valid 10-digit mobile number",
+  "c-addr": v => v.trim().length >= 10 || "Enter the full delivery address",
+  "c-city": v => v.trim().length >= 2 || "Enter your city",
+  "c-pin": v => /^\d{6}$/.test(v.trim()) || "Enter a 6-digit PIN code"
+};
+let order = "";
+$("#coForm").addEventListener("submit", e => {
+  e.preventDefault();
+  let ok = true, first = null;
+  for(const id in rules){
+    const r = rules[id]($("#"+id).value), err = $(`[data-for="${id}"]`);
+    err.textContent = r === true ? "" : r;
+    if(r !== true){ ok = false; if(!first) first = id; }
+  }
+  if(!ok){ $("#"+first).focus(); return; }
+  const code = "RS-" + Date.now().toString(36).toUpperCase().slice(-5);
+  const lines = cart.map(i => `• ${byId(i.id).name}, ${sizeById(i.size).label} × ${i.qty} = ${rs(i.qty*sizeById(i.size).price)}`);
+  const note = $("#c-note").value.trim();
+  order = [`New order, Roohani Scents`, `Order ${code}`, ``, ...lines, ``, `Subtotal: ${rs(total())} (delivery charges to be confirmed)`, ``,
+    `Name: ${$("#c-name").value.trim()}`, `Phone: ${$("#c-phone").value.trim()}`, `Address: ${$("#c-addr").value.trim()}`,
+    `City: ${$("#c-city").value.trim()}  PIN: ${$("#c-pin").value.trim()}`, note ? `Note: ${note}` : ""].filter((l,i,a)=>!(l==="" && a[i-1]==="")).join("\n").trim();
+  $("#orderTxt").textContent = order;
+  $("#waSend").href = waBase + "?text=" + encodeURIComponent(order);
+  showPane("done");
+});
+$("#copyOrder").onclick = () => copyText(order, "Order copied");
+$("#newOrder").onclick = () => { cart = []; save(); renderCart(); $("#coForm").reset(); closeCart(); location.hash = "#shop"; };
+
+addEventListener("keydown", e => { if(e.key==="Escape"){ if(!$("#pm").hidden) closePM(); else if(!$("#dw").hidden) closeCart(); } });
+
+renderCart(); route();
+</script>
+
+</body>
+</html>
